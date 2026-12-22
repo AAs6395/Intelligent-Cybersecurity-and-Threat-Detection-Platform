@@ -1,0 +1,42 @@
+name: CyberShield AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-and-ml-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Train and evaluate ML/DL models
+        run: python ml/training/train_all.py
+      - name: Run Pytest suite
+        run: python -m pytest backend/tests/test_cybershield.py -v
+      - name: Run RAG evaluation benchmark
+        run: python evaluation/rag_benchmark.py
+
+  frontend-tests-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install & test frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+playwright-report/
+test-results/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local Data & Large Artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/local_data/
+qdrant_storage/
+ml/datasets/raw/
+ml/saved_models/*.pkl
+ml/saved_models/*.joblib
+ml/saved_models/*.pt
+!ml/saved_models/metadata.json
+!ml/saved_models/.gitkeep
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db

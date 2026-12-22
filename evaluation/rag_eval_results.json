@@ -1,0 +1,25 @@
+{
+  "benchmark_size": 6,
+  "baseline_semantic": {
+    "mode": "Baseline Semantic Vector",
+    "questions_evaluated": 6,
+    "context_precision": 0.5,
+    "context_recall": 0.75,
+    "citation_correctness": 0.8333,
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0,
+    "hallucination_rate": 0.25,
+    "avg_latency_ms": 185.84
+  },
+  "hybrid_reranked": {
+    "mode": "Hybrid (BM25 + Qdrant Vector + Rerank)",
+    "questions_evaluated": 6,
+    "context_precision": 0.5,
+    "context_recall": 0.75,
+    "citation_correctness": 0.8333,
+    "faithfulness": 0.75,
+    "answer_relevance": 1.0,
+    "hallucination_rate": 0.25,
+    "avg_latency_ms": 3.98
+  }
+}
